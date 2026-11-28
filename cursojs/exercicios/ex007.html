@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DETRAN</title>
+
+    <style>
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            text-indent: 15px;
+        }
+        div {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <h1>DETRAN - Departamento Estadual de Trânsito</h1>
+    <p>O <strong>DETRAN</strong> é o órgão responsável pelo registro e licenciamento de veículos</p>
+
+    <input type="number" id="velocidade" placeholder="Velocidade do veículo:">km/h
+    <input type="button" value="verificar" onclick="calcular()">
+    <div id="resultado"></div>
+
+    <script>
+        function calcular() {
+            var velocidade = document.getElementById("velocidade") 
+            var resultado = document.querySelector("div#resultado")
+            var vel = Number(velocidade.value)
+            resultado.innerHTML = `Sua velocidade atual é de ${vel}km/h`
+            if (vel > 60) {
+                resultado.innerHTML += `<p><strong>MULTADO</strong> por excesso de velocidade. </p>`
+                document.getElementsByTagName("strong")[1].style.backgroundColor = "red"; 
+            }
+
+            else {
+                resultado.innerHTML += `<br>Dirija sempre com cinto de segurança!`
+            }
+        }
+    </script>
+</body>
+</html>

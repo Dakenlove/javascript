@@ -1,4 +1,4 @@
-console.log('Olá, munso!');
+console.log('Olá, mundo!');
 console.log('Teste de código em JavaScript');
 var velocidade = 80
 if (velocidade > 60) {
