@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista interativa</title>
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: aliceblue;
+            text-indent: 30px;
+        }
+        input {
+            margin-left: 30px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Adicione na lista</h1>
+    <input type="text" id="entrada" placeholder="Digite um item"></input>
+    <button id="adicionar" onclick="adicionar()">adicionar</button>
+
+    <ul id="lista">Lista</ul>
+
+    <script>
+        var entrada = document.getElementById("entrada");
+        var botao = document.getElementById("adicionar");
+        var lista =document.getElementById("lista");
+
+        function adicionar() {
+            if (entrada.value.trim() !== "") { // Verica se há algum caractere além de espaços em branco 
+                var item = document.createElement("li");// Cria um elemento li
+                item.textContent = entrada.value; // Difine o texto
+                lista.appendChild(item); // Adicion aofinal da lista
+                entrada.value = ""; // Esvazia o campo após asicionar oo item
+            }
+        }
+    </script>
+</body>
+</html>
